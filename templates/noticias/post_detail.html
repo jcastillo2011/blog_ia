@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.titulo }} - Blog{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <article>
+            <h1>{{ post.titulo }}</h1>
+            <div class="mb-3">
+                <small class="text-muted">
+                    Por {{ post.autor.username }} - {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+                    {% if post.fecha_actualizacion != post.fecha_creacion %}
+                        (Actualizado: {{ post.fecha_actualizacion|date:"d/m/Y H:i" }})
+                    {% endif %}
+                </small>
+            </div>
+            <div class="post-content">
+                {{ post.cuerpo|linebreaks }}
+            </div>
+        </article>
+        
+        {% if user == post.autor %}
+            <div class="mt-4">
+                <a href="{% url 'post_update' post.pk %}" class="btn btn-primary">Editar</a>
+                <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger">Eliminar</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Información del Autor</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Autor:</strong> {{ post.autor.username }}</p>
+                <p><strong>Publicado:</strong> {{ post.fecha_creacion|date:"d/m/Y H:i" }}</p>
+                {% if post.fecha_actualizacion != post.fecha_creacion %}
+                    <p><strong>Última actualización:</strong> {{ post.fecha_actualizacion|date:"d/m/Y H:i" }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'post_list' %}" class="btn btn-secondary">← Volver a Noticias</a>
+</div>
+{% endblock %}

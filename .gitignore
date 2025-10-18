@@ -1,0 +1,38 @@
+# Entorno virtual
+blog_env/
+venv/
+env/
+ENV/
+
+# Base de datos
+*.sqlite3
+db.sqlite3
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Archivos de Django
+*.log
+local_settings.py
+media/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos de configuración sensibles
+.env
+*.env
+
+# Archivos compilados
+*.pyc
+*.pyo
